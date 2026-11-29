@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sun-Tracking Payload — Isaac Sheard</title>
+<title>Sun-Tracking Payload | Isaac Sheard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
     <div class="meta-bar">
       <div class="item"><span class="label">Role</span><span class="value">NASA Space Grant Consortium Research Intern</span></div>
       <div class="item"><span class="label">Timeline</span><span class="value">Jun 2023 – Aug 2023</span></div>
-      <div class="item"><span class="label">Hardware</span><span class="value">Steppers, tracking camera, microcontroller</span></div>
+      <div class="item"><span class="label">Hardware</span><span class="value">Pixy camera, steppers, servos, slip rings, APRS &amp; Iridium tracking</span></div>
     </div>
   </section>
 
@@ -57,7 +57,7 @@
     <p>The payload flew on a high-altitude balloon during a solar eclipse. Its job was to keep cameras
        pointed at the sun while the payload spun and swung under the balloon. It has two clear domes. One
        holds a Pixy vision camera on a tilt servo, run by an Arduino, that finds the sun; the other carries
-       a GoPro on its own tilt servo. Each sits on a turntable driven by a stepper motor.</p>
+       a GoPro on its own tilt servo. Each sits on a turntable driven by a stepper motor through a timing belt.</p>
     <p><strong>Getting to 360&deg;.</strong> To follow the sun all the way around, the turntables have to
        spin continuously, and that would wind up every wire running to the cameras and servos. I worked
        the rotating joints out on paper around slip rings, which carry power and signals across a spinning
@@ -108,11 +108,17 @@
         <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The ballooning lab at the University of Minnesota</figcaption>
       </figure>
     </div>
+    <p style="margin-top:32px;"><strong>What broke, and how I fixed it.</strong> Axles snapped, wires lost
+       connection, and the code had bugs. I reinforced the gears and connections, made timing belts from
+       parts of old printers, and revised the code. The Pixy took the most work: I tuned its camera settings
+       and power setup to cut down false readings so it locked onto the sun reliably. Every detail, from
+       terminal connections to battery choice, had to hold up for a stable flight.</p>
     <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:32px;">
       <div style="flex:1 1 300px;">
         <p><strong>Flight electronics.</strong> I programmed the microcontrollers for flight data
            collection and payload control, integrating sensors for attitude, angular rate, magnetic field,
-           acceleration, GPS, temperature, and pressure.</p>
+           acceleration, GPS, temperature, and pressure. The payload was tracked in flight over APRS and
+           Iridium.</p>
       </div>
       <figure style="flex:1.3 1 0;min-width:320px;margin:0;">
         <img src="../assets/projects/sun-flight-board.jpg" alt="The flight electronics board with GPS, IMU, and microcontroller modules." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
@@ -162,7 +168,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <span>&copy; 2026 Isaac Sheard — Fairmont, MN &rarr; Cambridge, MA.</span>
+    <span>&copy; 2026 Isaac Sheard · Fairmont, MN &rarr; Cambridge, MA.</span>
     <div class="footer-links">
       <a href="mailto:isaac.sheard3@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/isaac-sheard/" target="_blank" rel="noopener">LinkedIn</a>

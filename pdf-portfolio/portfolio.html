@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Isaac Sheard — Engineering Portfolio</title>
+<title>Isaac Sheard | Engineering Portfolio</title>
 <!--
   Print-ready PDF portfolio (Letter, landscape). Not linked from the site.
   Regenerate with:  ./pdf-portfolio/build.sh
-  Images come from ../assets/projects — drop new photos there and add <img> tags.
+  Images come from ../assets/projects; drop new photos there and add <img> tags.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,7 +302,7 @@
         <dt>Tools</dt><dd>Vortex Lattice Method, ScanARS sizing code</dd>
       </dl>
       <h3>Approach</h3>
-      <p>I ran a closed-loop iteration between a VLM aero solver and ScanARS until the wing converged:
+      <p>I iterated between a vortex lattice (VLM) solver for lift distribution and drag, and ScanARS, which sweeps aspect ratio and wing area for top speed within a bending limit, until the wing converged:
         <b>AR 8.69, S = 0.177 m², b = 1.24 m</b>. A washout study (+2° root, −3° tip) smoothed the spanwise
         lift dip to reduce tip-stall risk. We picked a <b>21.6% static margin</b>, just above the
         recommended band, to buy a larger safe aft-payload CG range.</p>
@@ -311,12 +311,13 @@
         design geometry, and balanced CG to match the analysis.</p>
       <h3>Result</h3>
       <p>As-built geometry matched spec. It flew at <b>11.09 m/s</b> with a <b>0.404 payload fraction</b>
-        in both nominal and aft-CG configurations, placing <b>5th overall</b>.</p>
+        in both nominal and aft-CG configurations, placing <b>5th overall</b>, with thrust and wing bending both at their limits.</p>
     </div>
-    <div class="gallery" style="grid-template-columns: 1.25fr 1fr; grid-template-rows: 1.45fr 1fr;">
-      <figure><img src="../assets/projects/uefc-team-photo.jpg" alt=""><figcaption>The Millennium Falcons with the finished aircraft</figcaption></figure>
-      <figure><img class="contain" src="../assets/projects/uefc-lift-distribution.png" alt=""><figcaption>Spanwise lift distribution after washout tuning</figcaption></figure>
-      <figure style="grid-column: 1 / span 2;"><img class="contain" src="../assets/projects/uefc-static-margin-trim.png" alt=""><figcaption>Elevator trim &amp; static margin vs. payload CG shift</figcaption></figure>
+    <div class="gallery" style="grid-template-columns: 1.3fr 0.95fr; grid-template-rows: 1.1fr 1fr;">
+      <figure><img src="../assets/projects/uefc-team-photo.jpg" alt="" style="object-position: 50% 55%;"><figcaption>The Millennium Falcons with the finished aircraft</figcaption></figure>
+      <figure><img src="../assets/projects/uefc-weigh-in.jpg" alt="" style="object-position: 50% 45%;"><figcaption>Weighing the finished aircraft</figcaption></figure>
+      <figure><img class="contain" src="../assets/projects/uefc-vlm-geometry.png" alt=""><figcaption>Final wing in the VLM: planform, dihedral, twist</figcaption></figure>
+      <figure><img class="contain" src="../assets/projects/uefc-lift-distribution.png" alt=""><figcaption>Spanwise lift after washout tuning</figcaption></figure>
     </div>
   </div>
   <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>06</span></div>
@@ -346,7 +347,7 @@
       <table class="cmp">
         <tr><th>At max speed</th><th>Model</th><th>Direct</th><th>Thermo</th></tr>
         <tr><td>Specific thrust</td><td>0.741</td><td>0.914</td><td>2.06</td></tr>
-        <tr><td>Turbine inlet temp.</td><td>716 K</td><td>—</td><td>1137 K</td></tr>
+        <tr><td>Turbine inlet temp.</td><td>716 K</td><td>n/a</td><td>1137 K</td></tr>
       </table>
       <p style="margin-top:6px;font-size:8.6pt;color:var(--dim);">From measured SFC: ~121 km Breguet range for a notional small aircraft.</p>
     </div>
@@ -447,10 +448,12 @@
       <h3>Getting to 360&deg;</h3>
       <p>Continuous rotation would wind up every wire to the cameras and servos. I worked the rotating
         joints out on paper around slip rings on bearings above each stepper, which grew into a 12-wire
-        slip ring, then wrote and bench-tested the 360&deg; rotation loop.</p>
+        slip ring, then wrote and bench-tested the 360&deg; rotation loop. Along the way I fixed snapped
+        axles with reinforced gears, made timing belts from old printer parts, and tuned the Pixy to cut
+        false readings.</p>
       <h3>Flight electronics</h3>
       <p>Programmed the microcontrollers for data collection and payload control: attitude, rate,
-        magnetometer, accelerometer, GPS, temperature, and pressure.</p>
+        magnetometer, accelerometer, GPS, temperature, and pressure. Tracked over APRS and Iridium.</p>
     </div>
     <div class="gallery" style="grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr 0.85fr;">
       <figure><img src="../assets/projects/sun-payload-domes.jpg" alt="" style="object-position: 50% 35%;"><figcaption>The payload: two domes over the trackers</figcaption></figure>

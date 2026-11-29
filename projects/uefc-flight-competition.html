@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UEFC Flight Competition — Isaac Sheard</title>
+<title>UEFC Flight Competition | Isaac Sheard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,17 +27,17 @@
   <section class="project-hero wrap">
     <div class="breadcrumb"><a href="../projects.html">Projects</a> / UEFC Flight Competition</div>
     <span class="tag">MIT Unified Engineering · Spring – Fall 2026</span>
-    <h1>Design, Build, Fly — 5th Place Overall</h1>
+    <h1>Design, Build, Fly · 5th Place Overall</h1>
     <p class="summary">
       Teamed up with three classmates as "The Millennium Falcons" (Team #5) in MIT's Unified
-      Engineering Flight Competition — sizing, analyzing, building, and flying a competition RC
+      Engineering Flight Competition: sizing, analyzing, building, and flying a competition RC
       airplane from scratch, trading off nominal flight speed against payload CG range under hard
       aerodynamic, structural, and stability constraints. Finished 5th place overall.
     </p>
     <div class="meta-bar">
       <div class="item"><span class="label">Role</span><span class="value">Aerodynamics &amp; Stability Analysis, Wing Mount &amp; Assembly</span></div>
       <div class="item"><span class="label">Timeline</span><span class="value">Spring – Fall 2026</span></div>
-      <div class="item"><span class="label">Team</span><span class="value">The Millennium Falcons (Team #5) — Isaac Sheard, Rakeem McFarlane, Juan Orrego, Luke Pelletier</span></div>
+      <div class="item"><span class="label">Team</span><span class="value">The Millennium Falcons (Team #5): Isaac Sheard, Rakeem McFarlane, Juan Orrego, Luke Pelletier</span></div>
       <div class="item"><span class="label">Tools</span><span class="value">Vortex Lattice Method (VLM), ScanARS sizing code, foam-board/balsa construction</span></div>
     </div>
   </section>
@@ -45,82 +45,142 @@
   <section class="content-block wrap">
     <span class="num">01</span>
     <h2>The Problem</h2>
-    <p>UEFC scores each team's aircraft on two things pulling in opposite directions: nominal
-       flight speed, and how far a payload mass can be shifted aft in flight (payload CG range)
-       while staying controllable — all under hard constraints: a maximum lift coefficient, the
-       maximum thrust available from the given motor, a wing bending-moment limit, tail volume
-       coefficient ranges, a minimum spiral stability parameter, elevator deflection limits, and
-       a static margin band. Push too hard for speed and you can't carry or shift payload safely;
-       push too hard for payload range and you lose stability margin. We had to find a
-       competitive point on that tradeoff using real aircraft design tools, then build hardware
-       that actually matched the model.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
+      <div style="flex:1.25 1 340px;">
+        <p>UEFC scores each team's aircraft on two things pulling in opposite directions: nominal
+           flight speed, and how far a payload mass can be shifted aft in flight (payload CG range)
+           while staying controllable, all under hard constraints: a maximum lift coefficient, the
+           maximum thrust available from the given motor, a wing bending-moment limit, tail volume
+           coefficient ranges, a minimum spiral stability parameter, elevator deflection limits, and
+           a static margin band. Push too hard for speed and you can't carry or shift payload safely;
+           push too hard for payload range and you lose stability margin. We had to find a
+           competitive point on that tradeoff using real aircraft design tools, then build hardware
+           that actually matched the model.</p>
+      </div>
+      <div style="flex:0.8 1 260px;display:flex;flex-direction:column;gap:16px;">
+        <figure style="margin:0;">
+          <img src="../assets/projects/uefc-3view.jpg" alt="Hand-drawn 3-view of the aircraft with wing, tail, and fuselage dimensions." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The team&rsquo;s 3-view with final dimensions</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <section class="content-block wrap">
     <span class="num">02</span>
     <h2>Approach</h2>
-    <p>We started in UEFC Part 1 with a design sizing study sweeping aspect ratio, wing area,
-       taper ratio, and thickness ratio to maximize speed within the lift, thrust, and structural
-       constraints, converging on a taper ratio of 0.5 and thickness ratio of 0.12. In Part 2, we
-       ran a closed-loop iteration between a vortex lattice method (VLM) aerodynamic solver and
-       the ScanARS sizing code: after each VLM run we checked the predicted lift coefficient and
-       maximum sectional lift coefficient, re-ran ScanARS for updated aspect ratio and wing area,
-       and repeated until the results converged. We ran a wing twist/washout study — 2° of root
-       incidence and −3° of tip incidence — to smooth out a dip in the spanwise lift distribution
-       and reduce the risk of tip stall. We chose tail volume coefficients (Vh = 0.50, Vv = 0.03)
-       to compensate for a shorter-than-baseline tail moment arm, and deliberately picked a
-       nominal static margin of 21.6% — slightly above the recommended range — to buy extra
-       stability headroom in exchange for a larger safe aft-payload CG range, backing off to a 5%
-       margin buffer at the aft-payload extreme.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
+      <div style="flex:1.25 1 340px;">
+        <p>We started in UEFC Part 1 with a design sizing study sweeping aspect ratio, wing area,
+           taper ratio, and thickness ratio to maximize speed within the lift, thrust, and structural
+           constraints, converging on a taper ratio of 0.5 and thickness ratio of 0.12. In Part 2, we
+           ran a closed-loop iteration between two tools. A vortex lattice method (VLM) solver models the
+           wing as a grid of small vortex panels and computes its lift distribution, lift coefficient, and
+           induced drag. The ScanARS sizing script sweeps aspect ratio (AR) and wing area (S) to map how maximum
+           flight speed changes for a given payload, with the wing's bending held under a tip-deflection
+           limit. After each VLM run we checked the predicted lift coefficient and
+           maximum sectional lift coefficient, re-ran ScanARS for updated aspect ratio and wing area,
+           and repeated until the results converged. We ran a wing twist/washout study (2° of root
+           incidence and −3° of tip incidence) to smooth out a dip in the spanwise lift distribution
+           and reduce the risk of tip stall. We chose tail volume coefficients (Vh = 0.50, Vv = 0.03)
+           to compensate for a shorter-than-baseline tail moment arm, and deliberately picked a
+           nominal static margin of 21.6%, slightly above the recommended range, to buy extra
+           stability headroom in exchange for a larger safe aft-payload CG range, backing off to a 5%
+           margin buffer at the aft-payload extreme.</p>
+      </div>
+      <div style="flex:0.9 1 280px;display:flex;flex-direction:column;gap:16px;">
+        <figure style="margin:0;">
+          <img src="../assets/projects/uefc-vlm-geometry.png" alt="VLM model of the final wing: planform panels, dihedral, and twist from +2 degrees at the root to -3 degrees at the tips." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Final wing in the VLM: planform, 10&deg; dihedral, and +2&deg; to &minus;3&deg; twist</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../assets/projects/uefc-lift-distribution.png" alt="Plot of spanwise lift coefficient distribution after the washout study." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Spanwise lift distribution after washout tuning</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <section class="content-block wrap">
     <span class="num">03</span>
     <h2>What I Built</h2>
-    <p>I ran the VLM-to-ScanARS closed-loop analysis that landed on our final wing parameters —
-       aspect ratio 8.687, wing area 0.177 m², span 1.239 m, mean chord 0.143 m — and our
-       performance figures: an 11.09 m/s nominal flight speed and a 0.404 payload fraction.
-       I worked through the mass breakdown and component-location calculations with a teammate,
-       and contributed to the team's final stability and control decisions, including the static
-       margin selection and tail sizing. During the build, I worked with a teammate to construct
-       and install the wing mount, aligned the servo/wing-mount assembly, sanded the wing to fit
-       securely, sized and trimmed the fuselage to match the design geometry, and helped balance
-       the finished aircraft's center of gravity to match our analysis.</p>
-    <div class="media-grid">
-      <figure style="margin:0;">
-        <img src="../assets/projects/uefc-team-photo.jpg" alt="The Millennium Falcons team holding the finished competition plane.">
-        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The Millennium Falcons with the finished plane</figcaption>
-      </figure>
-      <figure style="margin:0;">
-        <img src="../assets/projects/uefc-fuselage-no-wings.jpg" alt="Aircraft fuselage without wings attached, showing the motor and landing gear.">
-        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Fuselage without wings</figcaption>
-      </figure>
-      <figure style="margin:0;">
-        <img src="../assets/projects/uefc-front-view-assembled.jpg" alt="Front view of the fully assembled aircraft on the ground.">
-        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Front view, fully assembled</figcaption>
-      </figure>
-      <figure style="margin:0;">
-        <img src="../assets/projects/uefc-lift-distribution.png" alt="Plot of spanwise lift coefficient distribution after the washout study.">
-        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Spanwise lift distribution after washout tuning</figcaption>
-      </figure>
-      <figure style="margin:0;">
-        <img src="../assets/projects/uefc-static-margin-trim.png" alt="Plots of elevator trim angle and static margin versus payload CG shift.">
-        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Elevator trim &amp; static margin vs. payload CG shift</figcaption>
-      </figure>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
+      <div style="flex:1.25 1 340px;">
+        <p>I ran the VLM-to-ScanARS closed-loop analysis that landed on our final wing parameters
+           (aspect ratio 8.687, wing area 0.177 m², span 1.239 m, mean chord 0.143 m) and our
+           performance figures: an 11.09 m/s nominal flight speed and a 0.404 payload fraction. The final
+           design sat right on its active constraints: required thrust of 0.753 N, equal to the maximum
+           available, and a wing bending ratio of 0.098 against a 0.10 limit, which is what told us it was
+           near the optimum.
+           I worked through the mass breakdown and component-location calculations with a teammate,
+           and contributed to the team's final stability and control decisions, including the static
+           margin selection and tail sizing. During the build, I worked with a teammate to construct
+           and install the wing mount, aligned the servo/wing-mount assembly, sanded the wing to fit
+           securely, sized and trimmed the fuselage to match the design geometry, and helped balance
+           the finished aircraft's center of gravity to match our analysis.</p>
+      </div>
+      <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:16px;">
+          <figure style="flex:1;margin:0;">
+            <img src="../assets/projects/uefc-build-bench.jpg" alt="Isaac aligning the wing mount on the aircraft while a teammate works on the tail, with the finished wing on the table." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+            <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Fitting the wing mount</figcaption>
+          </figure>
+          <figure style="flex:1;margin:0;">
+            <img src="../assets/projects/uefc-weigh-in.jpg" alt="Isaac holding the finished aircraft next to a scale on the lab bench." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+            <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Weighing the finished aircraft</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:24px;">
+        <figure style="margin:0;">
+          <img src="../assets/projects/uefc-static-margin-trim.png" alt="Plots of elevator trim angle and static margin versus payload CG shift." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Elevator trim &amp; static margin vs. payload CG shift</figcaption>
+        </figure>
     </div>
   </section>
 
   <section class="content-block wrap">
     <span class="num">04</span>
     <h2>Results</h2>
-    <p>The as-built aircraft matched our Part 2 design intent almost exactly — wing area, aspect
-       ratio, span, tail sizing, and moment arms all came out identical to spec. It flew
-       successfully in both the nominal and aft-payload configurations: stable and predictable at
-       nominal CG, with more sensitive (but still controllable) pitch response at the aft-payload
-       extreme, consistent with the lower static margin we'd designed in. The team placed 5th
-       overall in the competition. The main build challenge was maintaining geometric accuracy
-       while cutting and assembling the foam wing panels — small asymmetries and structural flex
-       slightly affected trim during flight testing.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
+      <div style="flex:1.25 1 340px;">
+        <p>The as-built aircraft matched our Part 2 design intent almost exactly: wing area, aspect
+           ratio, span, tail sizing, and moment arms all came out identical to spec. It flew
+           successfully in both the nominal and aft-payload configurations: stable and predictable at
+           nominal CG, with more sensitive (but still controllable) pitch response at the aft-payload
+           extreme, consistent with the lower static margin we'd designed in. The team placed 5th
+           overall in the competition. The main build challenge was maintaining geometric accuracy
+           while cutting and assembling the foam wing panels. Small asymmetries and structural flex
+           slightly affected trim during flight testing.</p>
+      </div>
+      <div style="flex:0.9 1 280px;display:flex;flex-direction:column;gap:16px;">
+        <figure style="margin:0;">
+          <img src="../assets/projects/uefc-team-photo.jpg" alt="The Millennium Falcons team holding the finished competition plane." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The Millennium Falcons with the finished plane</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;">
+      <figure style="flex:1.78 1 0;min-width:300px;margin:0;">
+        <video controls playsinline muted preload="metadata" poster="../assets/projects/uefc-flight-a-poster.jpg" style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);background:#000;">
+          <source src="../assets/projects/uefc-flight-a.mp4" type="video/mp4">
+        </video>
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Payload flight, tracking shot</figcaption>
+      </figure>
+      <figure style="flex:0.56 1 0;min-width:120px;margin:0;">
+        <video controls playsinline muted preload="metadata" poster="../assets/projects/uefc-flight-b-poster.jpg" style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);background:#000;">
+          <source src="../assets/projects/uefc-flight-b.mp4" type="video/mp4">
+        </video>
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Payload flight, from the launch line</figcaption>
+      </figure>
+      <figure style="flex:0.56 1 0;min-width:120px;margin:0;">
+        <video controls playsinline muted preload="metadata" poster="../assets/projects/uefc-flight-c-poster.jpg" style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);background:#000;">
+          <source src="../assets/projects/uefc-flight-c.mp4" type="video/mp4">
+        </video>
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Speed flight</figcaption>
+      </figure>
+    </div>
   </section>
 
   <div class="wrap project-nav">
@@ -131,7 +191,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <span>&copy; 2026 Isaac Sheard — Fairmont, MN &rarr; Cambridge, MA.</span>
+    <span>&copy; 2026 Isaac Sheard · Fairmont, MN &rarr; Cambridge, MA.</span>
     <div class="footer-links">
       <a href="mailto:isaac.sheard3@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/isaac-sheard/" target="_blank" rel="noopener">LinkedIn</a>

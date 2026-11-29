@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Autonomous Machines: Star Trek Adventure — Isaac Sheard</title>
+<title>Autonomous Machines: Star Trek Adventure | Isaac Sheard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,15 +27,15 @@
   <section class="project-hero wrap">
     <div class="breadcrumb"><a href="../projects.html">Projects</a> / Autonomous Machines: Star Trek Adventure</div>
     <span class="tag">MIT 16.632B · Spring 2026</span>
-    <h1>Star Trek Adventure — 2nd Place, $125 Prize</h1>
+    <h1>Star Trek Adventure · 2nd Place, $125 Prize</h1>
     <p class="summary">
       Solo-designed, built, and programmed an autonomous/manual rover for 16.632B's head-to-head
-      "Star Trek Adventure" gameboard competition — retrieving communicators, powering a shuttle
+      "Star Trek Adventure" gameboard competition: retrieving communicators, powering a shuttle
       takeoff, running a tricorder, and outmaneuvering an opponent under a hard 3-minute clock.
       Placed 2nd overall individually and won a $125 prize.
     </p>
     <div class="meta-bar">
-      <div class="item"><span class="label">Role</span><span class="value">Individual project — strategy, mechanism design, chassis redesign, autonomy</span></div>
+      <div class="item"><span class="label">Role</span><span class="value">Individual project: strategy, mechanism design, chassis redesign, autonomy</span></div>
       <div class="item"><span class="label">Timeline</span><span class="value">Spring 2026</span></div>
       <div class="item"><span class="label">Course</span><span class="value">16.632B, Introduction to Autonomous Machines II</span></div>
       <div class="item"><span class="label">Tools</span><span class="value">Onshape CAD, line-tracking sensor, IMU, wheel encoders</span></div>
@@ -51,7 +51,7 @@
     <span class="num">01</span>
     <h2>The Problem</h2>
     <p>The "Star Trek Adventure" gameboard scores two robots head-to-head over a 3-minute round
-       across six challenges — retrieving communicators and dilithium crystals, dropping spheres
+       across six challenges: retrieving communicators and dilithium crystals, dropping spheres
        to open a cave door, cranking a shuttle takeoff mechanism, pressing tricorder buttons and
        rotating its dial, and locating or blocking a roaming "Klingon." Every challenge can be
        run manually or autonomously, and autonomous manipulation scores double points, with
@@ -71,15 +71,15 @@
   <section class="content-block wrap">
     <span class="num">02</span>
     <h2>Approach</h2>
-    <p>Before building anything, I laid out the full point-value breakdown for every challenge —
+    <p>Before building anything, I laid out the full point-value breakdown for every challenge,
        manual points, autonomous-navigation points, and fully-autonomous totals with the 2x
-       manipulation multiplier — to let the numbers drive the strategy instead of guessing. That
+       manipulation multiplier, to let the numbers drive the strategy instead of guessing. That
        analysis showed the Shuttle (1,880 pts) and Tricorder (1,820 pts) challenges had by far the
        highest ceiling, so I built a "Shuttle-First" high-risk/high-reward strategy: race to grab
        both single-capture challenges autonomously before my opponent could, with a fallback plan
        (Communicator + Dilithium consolidation, geographically clustered to minimize navigation
        overhead) if the shuttle looked contested. I backed the timeline with distance/speed math
-       (tiles per second at candidate robot speeds) to set concrete manipulation-time budgets — 15
+       (tiles per second at candidate robot speeds) to set concrete manipulation-time budgets: 15
        seconds for the shuttle crank, 20 seconds for the tricorder. On the hardware side, I
        designed a single combined motor mechanism to drive both the shuttle crank and the
        tricorder dial without adjusting the robot's height, working through the CAD dimensioning
@@ -109,8 +109,8 @@
        (about 4 minutes 50 seconds) and would need faster motors or a gear reduction. I redesigned
        the chassis for four-wheel drive and rear-mounted electronics, added multiple mounting hole
        patterns for flexible actuator placement, and built two different wheel-placement
-       configurations. I programmed the autonomous navigation stack — line-tracking sensor, IMU,
-       and wheel encoders — to execute the chosen route and manipulate each challenge within the
+       configurations. I programmed the autonomous navigation stack (line-tracking sensor, IMU,
+       and wheel encoders) to execute the chosen route and manipulate each challenge within the
        competition's 3-minute rounds.</p>
   </section>
 
@@ -139,7 +139,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <span>&copy; 2026 Isaac Sheard — Fairmont, MN &rarr; Cambridge, MA.</span>
+    <span>&copy; 2026 Isaac Sheard · Fairmont, MN &rarr; Cambridge, MA.</span>
     <div class="footer-links">
       <a href="mailto:isaac.sheard3@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/isaac-sheard/" target="_blank" rel="noopener">LinkedIn</a>

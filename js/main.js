@@ -1,5 +1,5 @@
 // ==========================================================================
-// Isaac Sheard — Portfolio
+// Isaac Sheard - Portfolio
 // Progressive enhancement: highlights the active nav link.
 // No frameworks, no dependencies.
 // ==========================================================================

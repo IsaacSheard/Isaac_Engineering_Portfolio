@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JetJoe Turbojet Lab — Isaac Sheard</title>
+<title>JetJoe Turbojet Lab | Isaac Sheard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,13 +32,13 @@
       Built a Brayton-cycle thermodynamic model for a JJ-1400 turbojet engine with "The
       Millennium Falcons" (Team #5), then assembled, dry-ran, and live-fired the real engine on
       an instrumented test stand to see how the model held up against measured thrust, mass
-      flow, and turbine temperatures — then used the results to estimate range and efficiency
+      flow, and turbine temperatures, then used the results to estimate range and efficiency
       for a notional aircraft.
     </p>
     <div class="meta-bar">
       <div class="item"><span class="label">Role</span><span class="value">Cycle Modeling &amp; Thrust/Efficiency Analysis, Engine Assembly &amp; Testing</span></div>
       <div class="item"><span class="label">Timeline</span><span class="value">Spring – Fall 2026</span></div>
-      <div class="item"><span class="label">Team</span><span class="value">The Millennium Falcons (Team #5) — Isaac Sheard, Juan Orrego, Rakeem McFarlane, Luke Pelletier</span></div>
+      <div class="item"><span class="label">Team</span><span class="value">The Millennium Falcons (Team #5): Isaac Sheard, Juan Orrego, Rakeem McFarlane, Luke Pelletier</span></div>
       <div class="item"><span class="label">Tools</span><span class="value">Brayton cycle modeling, control-volume/momentum analysis, thrust stand, Hall-effect RPM sensing</span></div>
     </div>
   </section>
@@ -46,8 +46,8 @@
   <section class="content-block wrap">
     <span class="num">01</span>
     <h2>The Problem</h2>
-    <p>The goal was to predict a small turbojet's real performance — thrust, mass flow, fuel
-       consumption, turbine temperatures — from first principles before ever firing it, then see
+    <p>The goal was to predict a small turbojet's real performance (thrust, mass flow, fuel
+       consumption, turbine temperatures) from first principles before ever firing it, then see
        how well an idealized Brayton-cycle model held up against actual measured data across a
        full range of throttle settings, including where it breaks down against real losses
        (finite compressor/turbine efficiency, heat transfer, non-ideal expansion).</p>
@@ -59,15 +59,15 @@
     <p>In Part A, we derived the full Brayton-cycle turbojet model: a momentum-based thrust
        equation from a control-volume derivation, the mass flow relation through the choked
        inlet, a shaft-work balance between the turbine and compressor to back out turbine inlet
-       temperature, and nondimensional forms of specific thrust and specific fuel consumption —
+       temperature, and nondimensional forms of specific thrust and specific fuel consumption,
        all built from the engine's measured geometry (compressor/turbine blade angles, radii,
        flow areas). In Part B, we physically disassembled and reassembled the engine, measured
        the real geometric parameters directly off the hardware (nozzle guide vane exit angle,
        turbine rotor exit blade angle, turbine throat area), and ran a "dry-run" spin-up/coast-down
        test with no combustion to check shaft alignment and bearing health by timing how long the
        rotor coasted after the starter disengaged. In Part D, we ran the engine for real on an
-       instrumented test stand across five operating points — pre-test, idle, an intermediate
-       speed, max speed (~160,000 rpm), and post-test — recording thrust, fuel flow, pressures,
+       instrumented test stand across five operating points (pre-test, idle, an intermediate
+       speed, max speed of ~160,000 rpm, and post-test), recording thrust, fuel flow, pressures,
        and temperatures, then processed the data two ways: a "direct assessment" straight from
        measured pressures and thrust, and a "thermodynamic assessment" that back-calculated
        compressor efficiency, turbine inlet temperature, and jet velocity from the cycle model,
@@ -85,21 +85,21 @@
        geometric measurements (nozzle guide vane exit angle, turbine blade exit angle, turbine
        throat area) used to define the model, and helped run the coast-down test that verified
        shaft alignment before live-fire testing.</p>
-    <div class="media-grid">
-      <figure style="margin:0;">
-        <img src="../assets/projects/jetjoe-engine-assembled.jpg" alt="Assembled JJ-1400 turbojet engine on a table, ready for testing.">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;">
+      <figure style="flex:0.75 1 0;min-width:140px;margin:0;">
+        <img src="../assets/projects/jetjoe-engine-assembled.jpg" alt="Assembled JJ-1400 turbojet engine on a table, ready for testing." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
         <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Assembled JJ-1400, ready for testing</figcaption>
       </figure>
-      <figure style="margin:0;">
-        <img src="../assets/projects/jetjoe-engine-closeup.jpg" alt="Close-up of the engine's compressor inlet and nozzle during assembly.">
+      <figure style="flex:0.58 1 0;min-width:140px;margin:0;">
+        <img src="../assets/projects/jetjoe-engine-closeup.jpg" alt="Close-up of the engine's compressor inlet and nozzle during assembly." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
         <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Compressor inlet and nozzle, close-up</figcaption>
       </figure>
-      <figure style="margin:0;">
-        <img src="../assets/projects/jetjoe-run-sheet.jpg" alt="Handwritten live-fire test run sheet recording thrust, pressures, and temperatures up to 160,000 rpm.">
+      <figure style="flex:1.50 1 0;min-width:140px;margin:0;">
+        <img src="../assets/projects/jetjoe-run-sheet.jpg" alt="Handwritten live-fire test run sheet recording thrust, pressures, and temperatures up to 160,000 rpm." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
         <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Live-fire test run sheet, up to 160,000 rpm</figcaption>
       </figure>
-      <figure style="margin:0;">
-        <img src="../assets/projects/jetjoe-thrust-vs-altitude.png" alt="Plot of static thrust versus altitude for the JJ-1400 engine.">
+      <figure style="flex:1.33 1 0;min-width:140px;margin:0;">
+        <img src="../assets/projects/jetjoe-thrust-vs-altitude.png" alt="Plot of static thrust versus altitude for the JJ-1400 engine." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
         <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Static thrust vs. altitude, notional aircraft</figcaption>
       </figure>
     </div>
@@ -109,7 +109,7 @@
     <span class="num">04</span>
     <h2>Results</h2>
     <p>The model landed close on some figures and further off on others once checked against
-       real data — our modeled specific thrust (0.741) undershot the measured "direct" value
+       real data. Our modeled specific thrust (0.741) undershot the measured "direct" value
        (0.914) and was well below the "thermodynamic" estimate (2.06) at max speed, and our
        predicted turbine inlet temperature (716 K) came in well under the thermodynamic estimate
        (1137 K). Most of the gap comes from losses the idealized
@@ -118,7 +118,7 @@
        clean coast-down (no rubbing or alignment issues), confirming the assembly was sound.
        Using the measured specific fuel consumption at intermediate speed, we estimated a Breguet
        range of roughly 121 km and an overall propulsive efficiency of about 0.34% for a notional
-       small aircraft using this engine — low, as expected for a small turbojet that trades
+       small aircraft using this engine: low, as expected for a small turbojet that trades
        efficiency for a high-velocity, low-mass-flow exhaust jet.</p>
   </section>
 
@@ -130,7 +130,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <span>&copy; 2026 Isaac Sheard — Fairmont, MN &rarr; Cambridge, MA.</span>
+    <span>&copy; 2026 Isaac Sheard · Fairmont, MN &rarr; Cambridge, MA.</span>
     <div class="footer-links">
       <a href="mailto:isaac.sheard3@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/isaac-sheard/" target="_blank" rel="noopener">LinkedIn</a>

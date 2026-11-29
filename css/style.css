@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Isaac Sheard — Portfolio
-   Theme: field journal — team red/black, editorial masthead, real dateline
+   Isaac Sheard - Portfolio
+   Theme: field journal - team red/black, editorial masthead, real dateline
    ========================================================================== */
 
 :root {
@@ -249,7 +249,7 @@ header.site-header {
   padding: 10px;
 }
 
-/* HUD targeting-bracket corners — subtle high-tech framing device */
+/* HUD targeting-bracket corners - subtle high-tech framing device */
 .hud-frame { position: relative; }
 
 .hud-frame::before,
