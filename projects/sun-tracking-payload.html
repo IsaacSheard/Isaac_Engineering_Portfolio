@@ -40,20 +40,122 @@
     </div>
   </section>
 
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px;">
+      <figure style="flex:0.75 1 0;min-width:160px;margin:0;">
+        <img src="../assets/projects/sun-holding-payload.jpg" alt="Isaac holding the finished balloon payload box with two clear domes on top." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">With the finished payload</figcaption>
+      </figure>
+      <figure style="flex:1.78 1 0;min-width:320px;margin:0;">
+        <img src="../assets/projects/sun-payload-domes.jpg" alt="The payload box with two clear domes housing the sun-tracking cameras." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The payload: two clear domes over the trackers</figcaption>
+      </figure>
+  </div>
+
   <section class="content-block wrap">
     <span class="num">01</span>
     <h2>What I Built</h2>
-    <p>I developed a sun-tracking payload for a high-altitude balloon flown during a solar eclipse.
-       I added software features that improved the payload's tracking reliability and extended it
-       to full 360&deg; tracking.</p>
-    <p>I also programmed the microcontrollers for stratospheric data collection and payload control,
-       integrating sensors for attitude, angular rate, magnetic field, acceleration, GPS, temperature,
-       and pressure.</p>
+    <p>The payload flew on a high-altitude balloon during a solar eclipse. Its job was to keep cameras
+       pointed at the sun while the payload spun and swung under the balloon. It has two clear domes. One
+       holds a Pixy vision camera on a tilt servo, run by an Arduino, that finds the sun; the other carries
+       a GoPro on its own tilt servo. Each sits on a turntable driven by a stepper motor.</p>
+    <p><strong>Getting to 360&deg;.</strong> To follow the sun all the way around, the turntables have to
+       spin continuously, and that would wind up every wire running to the cameras and servos. I worked
+       the rotating joints out on paper around slip rings, which carry power and signals across a spinning
+       shaft, with each turntable on a bearing above its stepper. The wire count kept growing through the
+       sketches until the design called for a 12-wire slip ring. I then wrote the 360&deg; rotation loop
+       and bench-tested it in the lab.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;">
+      <figure style="flex:1.33 1 0;min-width:280px;margin:0;">
+        <img src="../assets/projects/sun-sketch-layout.jpg" alt="Hand sketch of the full payload layout: Pixy, Arduino, and tilt servo in one dome, GoPro and tilt servo in the other, stepper motors, driver, battery, and slip rings." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Full layout: Pixy dome, GoPro dome, steppers, and the &ldquo;need 12 wire slip ring&rdquo; note</figcaption>
+      </figure>
+      <figure style="flex:0.75 1 0;min-width:150px;margin:0;">
+        <img src="../assets/projects/sun-sketch-slipring.jpg" alt="Hand sketches of the rotating joint stack-up: stepper motor, bearing, and slip ring in several iterations." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Iterating on the stepper / bearing / slip ring stack</figcaption>
+      </figure>
+      <figure style="flex:1.33 1 0;min-width:220px;margin:0;">
+        <img src="../assets/projects/sun-sketch-stack.jpg" alt="Hand sketch of both turntables on bearings with the Pixy and GoPro mounts." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Both turntables, Pixy and GoPro</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;">
+      <figure style="flex:1.78 1 0;min-width:300px;margin:0;">
+        <img src="../assets/projects/sun-tracker-cad.jpg" alt="Onshape CAD of the tracker assembly: two rotating platforms with cameras under transparent domes." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Tracker assembly in Onshape, under the two domes</figcaption>
+      </figure>
+      <figure style="flex:0.56 1 0;min-width:120px;margin:0;">
+        <video controls playsinline muted preload="metadata" poster="../assets/projects/sun-loop-test-poster.jpg" style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);background:#000;">
+          <source src="../assets/projects/sun-loop-test.mp4" type="video/mp4">
+        </video>
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Testing the 360&deg; rotation loop</figcaption>
+      </figure>
+      <figure style="flex:0.56 1 0;min-width:110px;margin:0;">
+        <img src="../assets/projects/sun-tracker-test.jpg" alt="Isaac moving the sun tracker by hand on the bench to test its tracking." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Hand-testing the tracker</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;">
+      <figure style="flex:1.33 1 0;min-width:260px;margin:0;">
+        <img src="../assets/projects/sun-workbench.jpg" alt="The payload on the lab bench beside a laptop, with a whiteboard diagram of the Pixy camera to servo control loop." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The bench, with the Pixy-to-servo loop sketched on the whiteboard</figcaption>
+      </figure>
+      <figure style="flex:1.32 1 0;min-width:240px;margin:0;">
+        <img src="../assets/projects/sun-dome-view.jpg" alt="The tracker camera's view looking up through the clear dome at Isaac." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">What the tracker sees through the dome</figcaption>
+      </figure>
+      <figure style="flex:0.75 1 0;min-width:130px;margin:0;">
+        <img src="../assets/projects/sun-lab.jpg" alt="The University of Minnesota ballooning lab with the payload on a crowded workbench." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The ballooning lab at the University of Minnesota</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:32px;">
+      <div style="flex:1 1 300px;">
+        <p><strong>Flight electronics.</strong> I programmed the microcontrollers for flight data
+           collection and payload control, integrating sensors for attitude, angular rate, magnetic field,
+           acceleration, GPS, temperature, and pressure.</p>
+      </div>
+      <figure style="flex:1.3 1 0;min-width:320px;margin:0;">
+        <img src="../assets/projects/sun-flight-board.jpg" alt="The flight electronics board with GPS, IMU, and microcontroller modules." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Flight electronics: GPS, IMU, and microcontroller</figcaption>
+      </figure>
+    </div>
   </section>
 
+  <section class="content-block wrap">
+    <span class="num">02</span>
+    <h2>Flight</h2>
+    <p>Launch, climb, and the view from altitude, where the payload's 360&deg; camera caught the curve of
+       the Earth.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;">
+      <figure style="flex:0.75 1 0;min-width:140px;margin:0;">
+        <img src="../assets/projects/sun-balloon-fill.jpg" alt="The team filling the white weather balloon before launch." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Filling the balloon</figcaption>
+      </figure>
+      <figure style="flex:1.78 1 0;min-width:300px;margin:0;">
+        <img src="../assets/projects/sun-flight-aerial.jpg" alt="Aerial view of the launch area shortly after liftoff." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Climbing out after launch</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;">
+      <figure style="flex:2.00 1 0;min-width:260px;margin:0;">
+        <img src="../assets/projects/sun-flight-360.jpg" alt="360-degree camera view from high altitude showing the curve of the Earth." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">At altitude, from the 360&deg; camera</figcaption>
+      </figure>
+      <figure style="flex:2.00 1 0;min-width:260px;margin:0;">
+        <img src="../assets/projects/sun-flight-burst.jpg" alt="360-degree camera view near peak altitude, around balloon burst." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Near peak altitude</figcaption>
+      </figure>
+    </div>
+    <figure style="margin:24px 0 0;">
+      <video controls playsinline preload="metadata" poster="../assets/projects/sun-tracker-clip-poster.jpg" style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);background:#000;">
+        <source src="../assets/projects/sun-tracker-clip.mp4" type="video/mp4">
+      </video>
+      <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The sun tracker section of my <a href="../about.html#maker-portfolio" style="color:var(--accent);">high school maker portfolio</a> video</figcaption>
+    </figure>
+  </section>
 
   <div class="wrap project-nav">
-    <a href="agco-internship.html" class="btn secondary">← AGCO Internship</a>
+    <a href="mit-rocket-team.html" class="btn secondary">← MIT Rocket Team</a>
     <a href="frc-megahertz.html" class="btn secondary">Next: FRC Megahertz →</a>
   </div>
 </main>

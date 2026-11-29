@@ -82,7 +82,7 @@
 
   /* cover */
   .cover { display: grid; grid-template-columns: 1fr 3.3in; gap: 0.45in; flex: 1; min-height: 0; }
-  .cover h1 { font-size: 64pt; line-height: 0.86; }
+  .cover h1 { font-size: 54pt; line-height: 0.86; }
   .cover h1 span { color: var(--accent); }
   .cover .sub { font-family: var(--mono); font-size: 9pt; letter-spacing: 0.06em; text-transform: uppercase;
                 color: var(--dim); margin: 10px 0 10px; }
@@ -90,11 +90,11 @@
   .contact span { font-family: var(--mono); font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em;
                   color: var(--faint); display: inline-block; width: 0.75in; }
   .toc { margin-top: 12px; border-top: 2px solid var(--ink); }
-  .toc .row { display: grid; grid-template-columns: 0.35in 1fr auto; gap: 8px; padding: 2.5px 0;
+  .toc .row { display: grid; grid-template-columns: 0.35in 1fr auto; gap: 8px; padding: 1.5px 0;
               border-bottom: 1px solid var(--rule); align-items: baseline; }
   .toc .no { font-family: var(--mono); font-size: 8pt; color: var(--accent); font-weight: 600; }
-  .toc .t { font-weight: 600; font-size: 9.4pt; line-height: 1.3; }
-  .toc .t small { display: block; font-weight: 400; color: var(--dim); font-size: 7.9pt; }
+  .toc .t { font-weight: 600; font-size: 9pt; line-height: 1.25; }
+  .toc .t small { display: block; font-weight: 400; color: var(--dim); font-size: 7.5pt; }
   .toc .org { font-family: var(--mono); font-size: 7.2pt; color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
 
   /* more-work page */
@@ -129,16 +129,17 @@
         <div><span>LinkedIn</span>linkedin.com/in/isaac-sheard</div>
       </div>
       <div class="toc">
-        <div class="row"><span class="no">02</span><span class="t">Autonomous Rovers, Built From Scratch<small>Two rovers, full-stack integration, sim-to-real autonomy</small></span><span class="org">Skyrun AI</span></div>
-        <div class="row"><span class="no">03</span><span class="t">Agents in Space<small>AI agent on a high-altitude balloon in 24 h; I ran the flight side</small></span><span class="org">HackMIT</span></div>
-        <div class="row"><span class="no">04</span><span class="t">Carbon Fiber Motor Case FEA<small>Self-taught Ansys ACP model of a &plusmn;54&deg; wound case: ~8 layers for FOS 2</small></span><span class="org">MIT Rocket Team</span></div>
-        <div class="row"><span class="no">05</span><span class="t">Reentry Blackout Around OREX<small>Reconstructed the capsule geometry and built the Pointwise grid for US3D CFD</small></span><span class="org">MIT Hypersonics</span></div>
-        <div class="row"><span class="no">06</span><span class="t">RI3D@MIT: Head Captain<small>MIT's first Robot in 3 Days: full FRC robot in 72 hours</small></span><span class="org">FIRSTxMIT</span></div>
-        <div class="row"><span class="no">07</span><span class="t">Design, Build, Fly: 5th Place<small>RC aircraft sized with VLM + ScanARS, flown at two CG configurations</small></span><span class="org">MIT Unified</span></div>
-        <div class="row"><span class="no">08</span><span class="t">JetJoe Turbojet: Model vs. Test<small>Brayton-cycle model, then a live-fire to 160,000 rpm</small></span><span class="org">MIT Unified</span></div>
-        <div class="row"><span class="no">09</span><span class="t">Star Trek Adventure: 2nd Place<small>Solo autonomous rover, scoring model drove the design</small></span><span class="org">MIT 16.632B</span></div>
-        <div class="row"><span class="no">10</span><span class="t">Megahertz: State Champions<small>Captain, programmer, and driver; 2023 MN champs and first Worlds</small></span><span class="org">FRC 2847</span></div>
-        <div class="row"><span class="no">11</span><span class="t">More Work<small>AGCO · Zero Robotics · Sun tracker · Honors · Skills</small></span><span class="org">Various</span></div>
+        <div class="row"><span class="no">02</span><span class="t">Agents in Space<small>AI agent on a high-altitude balloon in 24 h; I ran the flight side</small></span><span class="org">HackMIT</span></div>
+        <div class="row"><span class="no">03</span><span class="t">Carbon Fiber Motor Case FEA<small>Self-taught Ansys ACP model of a &plusmn;54&deg; wound case: ~8 layers for FOS 2</small></span><span class="org">MIT Rocket Team</span></div>
+        <div class="row"><span class="no">04</span><span class="t">Reentry Blackout Around OREX<small>Reconstructed the capsule geometry and built the Pointwise grid for US3D CFD</small></span><span class="org">MIT Hypersonics</span></div>
+        <div class="row"><span class="no">05</span><span class="t">RI3D@MIT: Head Captain<small>MIT's first Robot in 3 Days: full FRC robot in 72 hours</small></span><span class="org">FIRSTxMIT</span></div>
+        <div class="row"><span class="no">06</span><span class="t">Design, Build, Fly: 5th Place<small>RC aircraft sized with VLM + ScanARS, flown at two CG configurations</small></span><span class="org">MIT Unified</span></div>
+        <div class="row"><span class="no">07</span><span class="t">JetJoe Turbojet: Model vs. Test<small>Brayton-cycle model, then a live-fire to 160,000 rpm</small></span><span class="org">MIT Unified</span></div>
+        <div class="row"><span class="no">08</span><span class="t">Star Trek Adventure: 2nd Place<small>Solo autonomous rover, scoring model drove the design</small></span><span class="org">MIT 16.632B</span></div>
+        <div class="row"><span class="no">09</span><span class="t">Zero Robotics: Code on the ISS<small>Readied student code with NASA Ames; MC'd finals live on the ISS</small></span><span class="org">MIT Media Lab</span></div>
+        <div class="row"><span class="no">10</span><span class="t">360&deg; Sun-Tracking Payload<small>Balloon payload: Pixy tracking, slip rings for continuous 360&deg;</small></span><span class="org">NASA Space Grant</span></div>
+        <div class="row"><span class="no">11</span><span class="t">Megahertz: State Champions<small>Captain, programmer, and driver; 2023 MN champs and first Worlds</small></span><span class="org">FRC 2847</span></div>
+        <div class="row"><span class="no">12</span><span class="t">More Work<small>Work experience · Honors · Skills</small></span><span class="org">Various</span></div>
       </div>
     </div>
     <figure>
@@ -146,70 +147,6 @@
     </figure>
   </div>
   <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>01</span></div>
-</section>
-
-<!-- ============ 2 · SKYRUN ============ -->
-<section class="page">
-  <div class="cols" style="grid-template-columns: 4.3in 1fr;">
-    <div>
-      <span class="kicker">Skyrun AI · San Francisco · May 2026 – Present</span>
-      <h2>Autonomous Rovers,<br>Built From Scratch</h2>
-      <p class="lead">Robotics Engineering Intern (Summer 2026), now a Contract Engineer. I designed and
-        built two autonomous rovers and own their mechanical, electrical, compute, sensor, and
-        autonomy integration.</p>
-      <dl class="meta">
-        <dt>Role</dt><dd>Robotics Engineering Intern → Contract Engineer</dd>
-        <dt>Scope</dt><dd>Mechanical · electrical · compute · sensors · autonomy</dd>
-        <dt>Hardware</dt><dd>NVIDIA Jetson/AGX, LiDAR, IMUs, GPS</dd>
-      </dl>
-      <h3>What I built</h3>
-      <p>Two mechanically different rovers, integrated end to end. On the second platform I went from
-        chassis delivery to the first autonomous SLAM map in 9 days.</p>
-      <p>I built the sim-to-real infrastructure that deploys one autonomy stack across both rovers and
-        simulation, so behaviors developed once run on every platform without rewriting the
-        underlying autonomy logic.</p>
-      <h3>Beyond the hardware</h3>
-      <p>I was entrusted with technical hiring and onboarding. I interview master's-level engineering
-        candidates, train new hires on the rover/autonomy stack, and own the team's core robotics tooling.</p>
-    </div>
-    <div class="stats" style="grid-template-columns: 1fr 1fr; align-content: start;">
-      <div class="stat"><div class="n">2</div><div class="l">autonomous rovers designed and built from scratch</div></div>
-      <div class="stat"><div class="n">9 <small>days</small></div><div class="l">chassis delivery → first autonomous SLAM map (rover 2)</div></div>
-      <div class="stat"><div class="n">6 <small>weeks</small></div><div class="l">to field-proven autonomous navigation</div></div>
-      <div class="stat"><div class="n">6</div><div class="l">autonomous behaviors that transfer across both rovers and sim, unchanged</div></div>
-      <!-- When rover photos are available, swap this diagram for:
-      <figure style="grid-column: 1 / -1;"><img src="../assets/projects/skyrun-rover.jpg" alt=""><figcaption>…</figcaption></figure>
-      -->
-      <figure style="grid-column: 1 / -1; margin-top: 6px;">
-        <svg viewBox="0 0 560 300" style="width:100%;height:auto;border:1px solid var(--rule);background:#fff;" font-family="Inter, sans-serif">
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b5048"/></marker></defs>
-          <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" fill="#8f8379">SIM-TO-REAL DEPLOYMENT</text>
-          <rect x="130" y="48" width="300" height="62" fill="#1a1714"/>
-          <text x="280" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Shared autonomy logic</text>
-          <text x="280" y="96" text-anchor="middle" font-size="11" fill="#d8cfc6">6 behaviors · written once</text>
-          <path d="M200,110 L95,170" stroke="#5b5048" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-          <path d="M280,110 L280,170" stroke="#5b5048" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-          <path d="M360,110 L465,170" stroke="#5b5048" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-          <g font-size="13" font-weight="700" text-anchor="middle" fill="#1a1714">
-            <rect x="20" y="174" width="150" height="56" fill="#f6f2ed" stroke="#cc2027" stroke-width="1.5"/>
-            <text x="95" y="200">Rover 1</text>
-            <rect x="205" y="174" width="150" height="56" fill="#f6f2ed" stroke="#cc2027" stroke-width="1.5"/>
-            <text x="280" y="200">Rover 2</text>
-            <rect x="390" y="174" width="150" height="56" fill="#f6f2ed" stroke="#cc2027" stroke-width="1.5"/>
-            <text x="465" y="200">Simulation</text>
-          </g>
-          <g font-size="10" text-anchor="middle" fill="#5b5048">
-            <text x="95" y="217">own chassis &amp; sensors</text>
-            <text x="280" y="217">different mechanical design</text>
-            <text x="465" y="217">develop &amp; test first</text>
-          </g>
-          <text x="280" y="270" text-anchor="middle" font-size="11" fill="#5b5048">Same behaviors run on every target without rewriting the autonomy logic</text>
-        </svg>
-        <figcaption>Sim-to-real infrastructure: one autonomy stack deployed to two mechanically different rovers and simulation</figcaption>
-      </figure>
-    </div>
-  </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>02</span></div>
 </section>
 
 <!-- ============ AGENTS IN SPACE ============ -->
@@ -242,7 +179,7 @@
       <figure><img src="../assets/projects/hackmit-mission-control.png" alt="" style="object-position: 30% 50%;"><figcaption>Mission control telemetry</figcaption></figure>
     </div>
   </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>03</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>02</span></div>
 </section>
 
 <!-- ============ ROCKET TEAM FEA ============ -->
@@ -278,7 +215,7 @@
       <figure style="grid-column: 1 / span 2;"><img src="../assets/projects/rocket-fea-modal-mode1.png" alt=""><figcaption>Mode 1, 50.7 Hz: modes come in matching pairs, as an axisymmetric tube should</figcaption></figure>
     </div>
   </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>04</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>03</span></div>
 </section>
 
 <!-- ============ HYPERSONICS ============ -->
@@ -313,7 +250,7 @@
       <figure><img src="../assets/projects/orex-grid-skewness.png" alt=""><figcaption>My Pointwise grid, colored by equiangle skewness</figcaption></figure>
     </div>
   </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>05</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>04</span></div>
 </section>
 
 <!-- ============ RI3D ============ -->
@@ -348,7 +285,7 @@
       <figure><img src="../assets/projects/ri3d-govcup-favorite.jpg" alt="" style="object-position: 40% 30%;"><figcaption>Governor's Cup pits</figcaption></figure>
     </div>
   </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>06</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>05</span></div>
 </section>
 
 <!-- ============ 3 · UEFC ============ -->
@@ -382,7 +319,7 @@
       <figure style="grid-column: 1 / span 2;"><img class="contain" src="../assets/projects/uefc-static-margin-trim.png" alt=""><figcaption>Elevator trim &amp; static margin vs. payload CG shift</figcaption></figure>
     </div>
   </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>07</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>06</span></div>
 </section>
 
 <!-- ============ 4 · JETJOE ============ -->
@@ -419,7 +356,7 @@
       <figure><img class="contain" src="../assets/projects/jetjoe-thrust-vs-altitude.png" alt=""><figcaption>Static thrust vs. altitude</figcaption></figure>
     </div>
   </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>08</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>07</span></div>
 </section>
 
 <!-- ============ 5 · STAR TREK ============ -->
@@ -454,7 +391,76 @@
       <figure><img class="contain" src="../assets/projects/startrek-chassis-cad.png" alt=""><figcaption>4WD chassis redesign, electronics moved to rear panel</figcaption></figure>
     </div>
   </div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>08</span></div>
+</section>
+
+<!-- ============ ZERO ROBOTICS ============ -->
+<section class="page">
+  <div class="cols">
+    <div>
+      <span class="kicker">MIT Media Lab · Jan 2025 – Jan 2026</span>
+      <h2>Zero Robotics:<br>Code on the ISS</h2>
+      <p class="lead">Students write code for Astrobee, NASA's free-flying robot on the ISS. I helped get
+        their code ready to fly and hosted two national finals.</p>
+      <dl class="meta">
+        <dt>Role</dt><dd>Researcher, instructor, MC for two finals</dd>
+        <dt>Partner</dt><dd>NASA Ames Astrobee team</dd>
+        <dt>Result</dt><dd>High school finals <b>live on the ISS</b>; middle school finals on Earth-based robots</dd>
+      </dl>
+      <h3>Before it flew</h3>
+      <p>Ran every student submission with NASA Ames on Astrobee units before it was cleared for the ISS,
+        and planned the finals around the crew timeline and communication blackouts.</p>
+      <h3>The IDE</h3>
+      <p>Wrote unit tests and fixed 24 bugs to stabilize the competition IDE and simulator.</p>
+      <h3>Two finals</h3>
+      <p>MC'd the 2025 high school finals, with Don Pettit live from the station. When budget cuts took
+        away ISS time for the middle school finals, students' code ran on legged robots, drones, and
+        underwater robots instead. I helped plan the 30-match run of show and MC'd again.</p>
+    </div>
+    <div class="gallery" style="grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1.3fr 1fr;">
+      <figure style="grid-column: 1 / span 2;"><img src="../assets/projects/zr-finals-mc.jpg" alt="" style="object-position: 70% 45%;"><figcaption>MCing the 2025 high school finals</figcaption></figure>
+      <figure><img src="../assets/projects/zr-astrobee-ames.jpg" alt="" style="object-position: 50% 50%;"><figcaption>Astrobee units at NASA Ames</figcaption></figure>
+      <figure><img src="../assets/projects/zr-finals-astrobee.jpg" alt="" style="object-position: 40% 50%;"><figcaption>Student code running on the ISS</figcaption></figure>
+      <figure><img src="../assets/projects/zr-ms-air.jpg" alt="" style="object-position: 50% 40%;"><figcaption>Drone stand-in</figcaption></figure>
+      <figure><img src="../assets/projects/zr-ms-underwater.jpg" alt="" style="object-position: 60% 50%;"><figcaption>Underwater stand-in</figcaption></figure>
+    </div>
+  </div>
   <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>09</span></div>
+</section>
+
+<!-- ============ SUN TRACKER ============ -->
+<section class="page">
+  <div class="cols">
+    <div>
+      <span class="kicker">NASA Space Grant · UMN · Summer 2023</span>
+      <h2>360&deg; Sun-Tracking<br>Payload</h2>
+      <p class="lead">A high-altitude balloon payload, flown during a solar eclipse, that keeps cameras on
+        the sun while it spins under the balloon.</p>
+      <dl class="meta">
+        <dt>Role</dt><dd>Research intern: tracker software, 360&deg; design, flight code</dd>
+        <dt>Hardware</dt><dd>Pixy camera, Arduino, steppers, tilt servos, slip rings</dd>
+        <dt>Flight</dt><dd>High-altitude balloon; 360&deg; camera footage of Earth's curve</dd>
+      </dl>
+      <h3>How it tracks</h3>
+      <p>Two clear domes: a Pixy vision camera on a tilt servo finds the sun, and a GoPro on its own tilt
+        servo follows. Each sits on a stepper-driven turntable.</p>
+      <h3>Getting to 360&deg;</h3>
+      <p>Continuous rotation would wind up every wire to the cameras and servos. I worked the rotating
+        joints out on paper around slip rings on bearings above each stepper, which grew into a 12-wire
+        slip ring, then wrote and bench-tested the 360&deg; rotation loop.</p>
+      <h3>Flight electronics</h3>
+      <p>Programmed the microcontrollers for data collection and payload control: attitude, rate,
+        magnetometer, accelerometer, GPS, temperature, and pressure.</p>
+    </div>
+    <div class="gallery" style="grid-template-columns: 1fr 1fr 0.8fr; grid-template-rows: 1.15fr 1fr;">
+      <figure style="grid-column: 1 / span 2;"><img src="../assets/projects/sun-payload-domes.jpg" alt="" style="object-position: 50% 40%;"><figcaption>The payload: two domes over the trackers</figcaption></figure>
+      <figure><img src="../assets/projects/sun-holding-payload.jpg" alt="" style="object-position: 50% 40%;"><figcaption>With the finished payload</figcaption></figure>
+      <figure><img src="../assets/projects/sun-sketch-layout.jpg" alt="" style="object-position: 50% 45%;"><figcaption>Design sketch: domes, steppers, slip rings</figcaption></figure>
+      <figure><img src="../assets/projects/sun-tracker-cad.jpg" alt="" style="object-position: 60% 50%;"><figcaption>Tracker assembly in Onshape</figcaption></figure>
+      <figure><img src="../assets/projects/sun-flight-360.jpg" alt="" style="object-position: 75% 50%;"><figcaption>At altitude, 360&deg; camera</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>10</span></div>
 </section>
 
 <!-- ============ MEGAHERTZ ============ -->
@@ -490,7 +496,7 @@
       <figure><img class="contain" src="../assets/projects/frc-2024-cad.png" alt=""><figcaption>2024 robot CAD</figcaption></figure>
     </div>
   </div>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>10</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>11</span></div>
 </section>
 
 <!-- ============ 6 · MORE WORK ============ -->
@@ -499,34 +505,12 @@
   <h2>More Work</h2>
   <div class="grid3" style="grid-template-rows: auto minmax(0,1fr); align-content: stretch; min-height:0;">
     <div class="card">
-      <div class="when">Summers 2024 &amp; 2025 · Jackson, MN</div>
-      <h4>Embedded Software</h4>
-      <div class="org">AGCO · RoGator sprayer platform</div>
+      <div class="when">Work Experience</div>
+      <h4>Industry</h4>
+      <div class="org">Skyrun AI · AGCO</div>
       <ul>
-        <li>Led the UI and CAN signal routing for an integrated weather station system on the sprayer</li>
-        <li>Up to 200&times; faster runtimes across four optimization projects</li>
-        <li>Built calibration software for the RoGator sprayer</li>
-        <li>C/C++, CAN bus, CANalyzer</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="when">Jan 2025 – Jan 2026</div>
-      <h4>Zero Robotics</h4>
-      <div class="org">MIT Media Lab, Space Enabled · with NASA Ames</div>
-      <ul>
-        <li>Tested Astrobee with NASA Ames and refined the ISS deployment plan</li>
-        <li>Stabilized the competition IDE: unit tests and 24 bug fixes</li>
-        <li>Instructor and MC for the 2025 finals; office hours and Piazza support</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="when">Jun – Aug 2023</div>
-      <h4>360&deg; Sun-Tracking Payload</h4>
-      <div class="org">NASA Space Grant · Univ. of Minnesota</div>
-      <ul>
-        <li>Extended an eclipse balloon payload to full 360&deg; sun tracking and improved its reliability</li>
-        <li>Programmed the microcontrollers for flight data collection and payload control</li>
-        <li>Integrated attitude, rate, magnetometer, accel, GPS, temperature, and pressure sensors</li>
+        <li><b>Skyrun AI</b> (May 2026 – present): built two autonomous ground rovers from scratch, chassis delivery to first autonomous SLAM map in 9 days, sim-to-real autonomy across both</li>
+        <li><b>AGCO</b> (summers 2024, 2025): led UI and CAN signal routing for a sprayer weather station system; calibration software; up to 200&times; faster runtimes</li>
       </ul>
     </div>
     <div class="card">
@@ -559,7 +543,7 @@
   <p style="font-family:var(--mono);font-size:7.6pt;color:var(--dim);margin-top:10px;padding-bottom:4px;">
     Full write-ups, photos, and videos &rarr; isaacsheard.github.io/Isaac_Engineering_Portfolio
   </p>
-  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>11</span></div>
+  <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>12</span></div>
 </section>
 
 </body>
