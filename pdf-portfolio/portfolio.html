@@ -340,21 +340,24 @@
       <p>Derived the engine thrust equation from a control-volume momentum analysis, worked the
         specific-thrust and SFC derivations, and solved for turbine inlet temperature from a
         compressor–turbine shaft-work balance. Measured blade angles and throat area directly off the
-        hardware, and ran the coast-down test that verified shaft alignment before live fire.</p>
+        hardware (&alpha;<sub>1</sub> = 58.67&deg;, &beta;<sub>2</sub> = 68&deg;, A<sub>t</sub> = 1073 mm&sup2;), and ran the coast-down
+        test (1.41 s and 1.32 s, no rubbing) that verified shaft alignment before live fire.</p>
       <h3>Result</h3>
-      <p>Clean live fire to <b>~160,000 rpm</b>. The idealized model under-predicted real performance, and
-        the gap traced back to an optimistic 70% compressor-efficiency assumption.</p>
+      <p>Clean live fire to <b>~160,000 rpm</b> and <b>62.7 N</b> of thrust. Pressure ratio landed within 5% of the
+        model; the rest of the gap traced to an optimistic 70% compressor efficiency.</p>
       <table class="cmp">
-        <tr><th>At max speed</th><th>Model</th><th>Direct</th><th>Thermo</th></tr>
-        <tr><td>Specific thrust</td><td>0.741</td><td>0.914</td><td>2.06</td></tr>
-        <tr><td>Turbine inlet temp.</td><td>716 K</td><td>n/a</td><td>1137 K</td></tr>
+        <tr><th>At max speed</th><th>Model</th><th>Measured</th></tr>
+        <tr><td>Pressure ratio</td><td>2.38</td><td>2.49</td></tr>
+        <tr><td>Inlet mass flow</td><td>0.252 kg/s</td><td>0.200 kg/s</td></tr>
+        <tr><td>Specific thrust</td><td>0.741</td><td>0.914</td></tr>
+        <tr><td>SFC (lbm/lbf&middot;hr)</td><td>1.56</td><td>2.12</td></tr>
       </table>
-      <p style="margin-top:6px;font-size:8.6pt;color:var(--dim);">From measured SFC: ~121 km Breguet range for a notional small aircraft.</p>
     </div>
-    <div class="gallery" style="grid-template-columns: 0.8fr 1fr; grid-template-rows: 1fr 1fr;">
-      <figure style="grid-row: 1 / span 2;"><img src="../assets/projects/jetjoe-engine-assembled.jpg" alt=""><figcaption>Assembled JJ-1400, ready for testing</figcaption></figure>
+    <div class="gallery" style="grid-template-columns: 0.8fr 1fr; grid-template-rows: 1.1fr 0.45fr 0.9fr;">
+      <figure style="grid-row: 1 / span 3;"><img src="../assets/projects/jetjoe-engine-assembled.jpg" alt=""><figcaption>Assembled JJ-1400, ready for testing</figcaption></figure>
       <figure><img src="../assets/projects/jetjoe-run-sheet.jpg" alt=""><figcaption>Live-fire run sheet, up to 160,000 rpm</figcaption></figure>
-      <figure><img class="contain" src="../assets/projects/jetjoe-thrust-vs-altitude.png" alt=""><figcaption>Static thrust vs. altitude</figcaption></figure>
+      <figure><img class="contain" src="../assets/projects/jetjoe-control-volume.png" alt=""><figcaption>My control volume for the thrust derivation</figcaption></figure>
+      <figure><img class="contain" src="../assets/projects/jetjoe-ts-diagram.png" alt=""><figcaption>T-s diagram of the cycle</figcaption></figure>
     </div>
   </div>
   <div class="foot"><span>ISAAC SHEARD · ENGINEERING PORTFOLIO</span><span>07</span></div>

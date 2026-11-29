@@ -56,22 +56,36 @@
   <section class="content-block wrap">
     <span class="num">02</span>
     <h2>Approach</h2>
-    <p>In Part A, we derived the full Brayton-cycle turbojet model: a momentum-based thrust
-       equation from a control-volume derivation, the mass flow relation through the choked
-       inlet, a shaft-work balance between the turbine and compressor to back out turbine inlet
-       temperature, and nondimensional forms of specific thrust and specific fuel consumption,
-       all built from the engine's measured geometry (compressor/turbine blade angles, radii,
-       flow areas). In Part B, we physically disassembled and reassembled the engine, measured
-       the real geometric parameters directly off the hardware (nozzle guide vane exit angle,
-       turbine rotor exit blade angle, turbine throat area), and ran a "dry-run" spin-up/coast-down
-       test with no combustion to check shaft alignment and bearing health by timing how long the
-       rotor coasted after the starter disengaged. In Part D, we ran the engine for real on an
-       instrumented test stand across five operating points (pre-test, idle, an intermediate
-       speed, max speed of ~160,000 rpm, and post-test), recording thrust, fuel flow, pressures,
-       and temperatures, then processed the data two ways: a "direct assessment" straight from
-       measured pressures and thrust, and a "thermodynamic assessment" that back-calculated
-       compressor efficiency, turbine inlet temperature, and jet velocity from the cycle model,
-       and compared both against our original Part A prediction.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
+      <div style="flex:1.3 1 340px;">
+        <p>First, we derived the full Brayton-cycle turbojet model: a momentum-based thrust
+           equation from a control-volume derivation, the mass flow relation through the choked
+           inlet, a shaft-work balance between the turbine and compressor to back out turbine inlet
+           temperature, and nondimensional forms of specific thrust and specific fuel consumption,
+           all built from the engine's measured geometry (compressor/turbine blade angles, radii,
+           flow areas). Next, we physically disassembled and reassembled the engine, measured
+           the real geometric parameters directly off the hardware (nozzle guide vane exit angle,
+           turbine rotor exit blade angle, turbine throat area), and ran a "dry-run" spin-up/coast-down
+           test with no combustion to check shaft alignment and bearing health by timing how long the
+           rotor coasted after the starter disengaged. Finally, we ran the engine for real on an
+           instrumented test stand across five operating points (pre-test, idle, an intermediate
+           speed, max speed of ~160,000 rpm, and post-test), recording thrust, fuel flow, pressures,
+           and temperatures, then processed the data two ways: a "direct assessment" straight from
+           measured pressures and thrust, and a "thermodynamic assessment" that back-calculated
+           compressor efficiency, turbine inlet temperature, and jet velocity from the cycle model,
+           and compared both against our original model prediction.</p>
+      </div>
+      <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:16px;">
+        <figure style="margin:0;">
+          <img src="../assets/projects/jetjoe-control-volume.png" alt="Control volume drawn around the turbojet: compressor, burner, turbine, and nozzle, with inflow and jet velocity." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The control volume I used for the thrust derivation</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../assets/projects/jetjoe-ts-diagram.png" alt="Temperature-entropy diagram of the turbojet cycle: compression, combustion, expansion, nozzle." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">T-s diagram of the cycle, with real (non-isentropic) compression and expansion</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <section class="content-block wrap">
@@ -82,9 +96,11 @@
        derivations, including their nondimensional forms. I also worked through the turbine-inlet-
        temperature relation from a shaft-work balance between the compressor and turbine. During
        the physical build, I helped assemble and disassemble the engine, took the direct
-       geometric measurements (nozzle guide vane exit angle, turbine blade exit angle, turbine
-       throat area) used to define the model, and helped run the coast-down test that verified
-       shaft alignment before live-fire testing.</p>
+       geometric measurements used to define the model (nozzle guide vane exit angle
+       &alpha;<sub>1</sub> = 58.67&deg;, turbine rotor exit blade angle &beta;<sub>2</sub> = 68&deg;, turbine
+       throat area A<sub>t</sub> = 1073 mm&sup2;), and helped run the coast-down test that verified shaft
+       alignment before live-fire testing. The rotor coasted for 1.41 s and 1.32 s on two runs after
+       the starter disengaged, with no rubbing, which told us the shaft and clearances were good.</p>
     <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;">
       <figure style="flex:0.75 1 0;min-width:140px;margin:0;">
         <img src="../assets/projects/jetjoe-engine-assembled.jpg" alt="Assembled JJ-1400 turbojet engine on a table, ready for testing." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
@@ -98,28 +114,68 @@
         <img src="../assets/projects/jetjoe-run-sheet.jpg" alt="Handwritten live-fire test run sheet recording thrust, pressures, and temperatures up to 160,000 rpm." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
         <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Live-fire test run sheet, up to 160,000 rpm</figcaption>
       </figure>
-      <figure style="flex:1.33 1 0;min-width:140px;margin:0;">
-        <img src="../assets/projects/jetjoe-thrust-vs-altitude.png" alt="Plot of static thrust versus altitude for the JJ-1400 engine." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
-        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Static thrust vs. altitude, notional aircraft</figcaption>
-      </figure>
     </div>
   </section>
 
   <section class="content-block wrap">
     <span class="num">04</span>
     <h2>Results</h2>
-    <p>The model landed close on some figures and further off on others once checked against
-       real data. Our modeled specific thrust (0.741) undershot the measured "direct" value
-       (0.914) and was well below the "thermodynamic" estimate (2.06) at max speed, and our
-       predicted turbine inlet temperature (716 K) came in well under the thermodynamic estimate
-       (1137 K). Most of the gap comes from losses the idealized
-       cycle model leaves out; our initial 70% compressor efficiency assumption was
-       optimistic. Live-fire testing reached about 160,000 rpm with a
-       clean coast-down (no rubbing or alignment issues), confirming the assembly was sound.
-       Using the measured specific fuel consumption at intermediate speed, we estimated a Breguet
-       range of roughly 121 km and an overall propulsive efficiency of about 0.34% for a notional
-       small aircraft using this engine: low, as expected for a small turbojet that trades
-       efficiency for a high-velocity, low-mass-flow exhaust jet.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
+      <div style="flex:1.1 1 320px;">
+        <p>The model landed close on some figures and further off on others once checked against
+           real data. Our modeled specific thrust (0.741) undershot the measured "direct" value
+           (0.914) and was well below the "thermodynamic" estimate (2.06) at max speed, and our
+           predicted turbine inlet temperature (716 K) came in well under the thermodynamic estimate
+           (1137 K). Most of the gap comes from losses the idealized
+           cycle model leaves out; our initial 70% compressor efficiency assumption was
+           optimistic. Live-fire testing reached about 160,000 rpm with a
+           clean coast-down (no rubbing or alignment issues), confirming the assembly was sound.
+           Using the measured specific fuel consumption at intermediate speed, we estimated a Breguet
+           range of roughly 121 km and an overall propulsive efficiency of about 0.34% for a notional
+           small aircraft using this engine: low, as expected for a small turbojet that trades
+           efficiency for a high-velocity, low-mass-flow exhaust jet.</p>
+      </div>
+      <div style="flex:1 1 360px;display:flex;gap:16px;">
+        <figure style="flex:0.5625 1 0;min-width:0;margin:0;">
+        <video controls playsinline preload="metadata" poster="../assets/projects/jetjoe-live-fire-poster.jpg" style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);background:#000;">
+          <source src="../assets/projects/jetjoe-live-fire.mp4" type="video/mp4">
+        </video>
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">The full live-fire run (loud)</figcaption>
+      </figure>
+        <figure style="flex:0.75 1 0;min-width:0;margin:0;">
+          <img src="../assets/projects/jetjoe-test-day.jpg" alt="Isaac in safety glasses and a red hearing-protection headset with a boom mic outside the test stand." style="width:100%;display:block;border:1px solid var(--border);border-radius:var(--radius);">
+          <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Suited up for the run: hearing protection and headset comms</figcaption>
+        </figure>
+      </div>
+    </div>
+    <h3 style="margin:32px 0 12px;">Model vs. test, at max speed</h3>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.92rem;">
+      <thead><tr style="text-align:left;border-bottom:1px solid var(--border);color:var(--text-faint);font-family:var(--mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;">
+        <th style="padding:8px 10px 8px 0;">Parameter</th><th style="padding:8px 10px;">Our model</th><th style="padding:8px 10px;">Measured</th><th style="padding:8px 10px;">How it was measured</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px 8px 0;">Pressure ratio</td><td style="padding:8px 10px;">2.38</td><td style="padding:8px 10px;">2.49</td><td style="padding:8px 10px;color:var(--text-faint);font-size:0.85rem;">Measured compressor discharge pressure</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px 8px 0;">Inlet mass flow (kg/s)</td><td style="padding:8px 10px;">0.252</td><td style="padding:8px 10px;">0.200</td><td style="padding:8px 10px;color:var(--text-faint);font-size:0.85rem;">Inlet pressure drop and Mach number</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px 8px 0;">Turbine inlet temp. (K)</td><td style="padding:8px 10px;">716</td><td style="padding:8px 10px;">1137</td><td style="padding:8px 10px;color:var(--text-faint);font-size:0.85rem;">Shaft-work balance from measured temperatures</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px 8px 0;">Specific thrust</td><td style="padding:8px 10px;">0.741</td><td style="padding:8px 10px;">0.914</td><td style="padding:8px 10px;color:var(--text-faint);font-size:0.85rem;">Load-cell thrust and mass flow</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px 8px 0;">SFC (lbm/lbf&middot;hr)</td><td style="padding:8px 10px;">1.56</td><td style="padding:8px 10px;">2.12</td><td style="padding:8px 10px;color:var(--text-faint);font-size:0.85rem;">Measured fuel flow and thrust</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:14px;">The pressure ratio came within 5% of the measurement. At max speed the engine made
+       <strong>62.7 N</strong> of thrust on 0.200 kg/s of air. The turbine inlet temperature is the shakiest measured number: the same temperature readings
+       gave compressor efficiencies of 1.67 at the intermediate speed and 2.09 at max speed, and anything above 1 isn't physically possible, so the compressor
+       discharge temperature was likely off.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;">
+      <figure style="flex:1.33 1 0;min-width:240px;margin:0;">
+        <img src="../assets/projects/jetjoe-thrust-vs-altitude.png" alt="Plot of static thrust versus altitude for the JJ-1400 engine." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Estimated static thrust vs. altitude</figcaption>
+      </figure>
+      <figure style="flex:1.33 1 0;min-width:240px;margin:0;">
+        <img src="../assets/projects/jetjoe-takeoff-roll.png" alt="Plot of takeoff roll length ratio versus altitude for the notional aircraft." style="width:100%;display:block;background:#fff;border:1px solid var(--border);border-radius:var(--radius);">
+        <figcaption style="font-size:0.8rem;color:var(--text-faint);margin-top:6px;">Takeoff roll grows with altitude as density and thrust drop</figcaption>
+      </figure>
+    </div>
   </section>
 
   <div class="wrap project-nav">
