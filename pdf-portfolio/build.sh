@@ -31,7 +31,7 @@ def shrink(m):
     else:
         im = im.convert("RGB")
     im.thumbnail((1100, 1100))
-    im.save(os.path.join(tmp, "img", name), "JPEG", quality=80, optimize=True)
+    im.save(os.path.join(tmp, "img", name), "JPEG", quality=74, optimize=True)
     return 'src="img/' + name + '"'
 
 html = re.sub(r'src="(\.\./assets/[^"]+)"', shrink, html)
